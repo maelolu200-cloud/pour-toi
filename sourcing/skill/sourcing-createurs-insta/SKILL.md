@@ -1,6 +1,6 @@
 ---
 name: "sourcing-createurs-insta"
-description: "Trouve sur Instagram des créatrices FR de moins de 30k avec OnlyFans/MYM (ou Reveal, Patreon…), qui montrent leur visage, sans agence et pas porno, par effet boule de neige via les « comptes similaires » d'Instagram, et les liste dans un Google Sheet (plateforme, redirection bonne/mauvaise). Chaque lancement repart du dernier Sheet « Prospects OFM » et ajoute 100 nouvelles créatrices (rythme visé : 2 h). À utiliser dès que Maël parle de trouver des modèles, des créatrices, des prospects OFM, de sourcing Insta ou de remplir sa liste de DM."
+description: "Trouve sur Instagram des créatrices FR entre 5k et 30k abonnés avec OnlyFans/MYM (ou Reveal, Patreon…), qui montrent leur visage, sans agence et pas porno, par effet boule de neige via les « comptes similaires » d'Instagram, et les liste dans un Google Sheet (plateforme, redirection bonne/mauvaise). Chaque lancement repart du dernier Sheet « Prospects OFM » et ajoute 100 nouvelles créatrices (rythme visé : 2 h). À utiliser dès que Maël parle de trouver des modèles, des créatrices, des prospects OFM, de sourcing Insta ou de remplir sa liste de DM."
 ---
 
 # Sourcing créatrices Instagram
@@ -49,14 +49,14 @@ En retard de plus de 10 à un point de contrôle → change de point de départ 
 
 ## La cible (gardée seulement si tout est vrai)
 
-1. **Moins de 30 000 abonnés.**
+1. **Entre 5 000 et 30 000 abonnés.** Moins de 5 000 = trop petite, pas assez de fans pour Maël ; plus de 30 000 = trop connue.
 2. **Plateforme privée** : OnlyFans, MYM, Reveal, Patreon… en bio, sur une page de liens, ou signalée clairement. Un lien seulement « en story à la une » est accepté avec le statut « À vérifier ».
 3. **Française / francophone FR-BE.**
 4. **Pas de porno** : écarte les actrices X (« actrice », AVN, Dorcel, « TDS », « vidéos 🌶️ fait maison », « hot wife/libertine » explicite), les studios (jacquieetmichelelite…).
 5. **Sans agence** (section suivante). Le critère le plus important.
 6. **Visage visible** (section « Vérifier le visage »). Une créatrice sans visage ne sert à rien à Maël, au même titre qu'une créatrice en agence.
 
-Écarte aussi : comptes de plus de 30k, marques, pages de fans/repost, studios, photographes, hommes, comptes privés, **profils générés par IA** (souvent écrit en bio). Si un profil laisse penser à une personne mineure, écarte-le sans le noter.
+Écarte aussi : comptes de moins de 5k ou de plus de 30k, marques, pages de fans/repost, studios, photographes, hommes, comptes privés, **profils générés par IA** (souvent écrit en bio). Si un profil laisse penser à une personne mineure, écarte-le sans le noter.
 
 ## Vérifier le visage
 
@@ -95,7 +95,7 @@ Ces règles existent parce que le temps part surtout dans des profils ouverts po
 
 1. **Liste « déjà vus » avant tout.** Au démarrage, cherche dans Google Drive le dernier fichier `Prospects OFM (à jour N)` et lis-le : ces pseudos sont déjà traités. Tiens ensuite une liste de tous les pseudos vus dans la session (gardés **et** écartés). Avant d'ouvrir un profil, vérifie qu'il n'est ni déjà vu, ni en liste noire. Un profil rouvert, c'est ~25 s perdues.
 2. **Une seule lecture par profil.** Sur chaque profil : `navigate`, puis **une capture d'écran** (pour le visage, avant que le panneau des similaires ne pousse la grille vers le bas), puis **un seul appel `javascript_tool`** avec le script de `scripts/lire_profil.js`. Le script attend le chargement tout seul (pas de pause fixe de 2,5 s), lit le header, ouvre les « comptes similaires » et renvoie tout d'un coup. Enchaîne navigate + capture + script pour 10-12 profils dans un même `browser_batch`. Si le script renvoie une liste de similaires vide ou incohérente 2 fois de suite, repasse à l'ancienne méthode (clic sur `svg[aria-label="Comptes similaires"]` puis lecture) pour la suite.
-3. **Tri éclair sur le header, avant tout le reste.** Écarte tout de suite, sans aller plus loin : >30k, compte privé, pas de lien ni de mot-clé plateforme en bio (OF, MYM, Reveal, Patreon, 🔞, « exclu », « contenu »…), signe tunnel évident, homme, marque, **bio « faceless / sans visage »**, **aucun visage sur la capture**. Pas de Linktree, pas de deuxième regard.
+3. **Tri éclair sur le header, avant tout le reste.** Écarte tout de suite, sans aller plus loin : <5k ou >30k, compte privé, pas de lien ni de mot-clé plateforme en bio (OF, MYM, Reveal, Patreon, 🔞, « exclu », « contenu »…), signe tunnel évident, homme, marque, **bio « faceless / sans visage »**, **aucun visage sur la capture**. Pas de Linktree, pas de deuxième regard.
 4. **Pages de liens en fin de lot, hors Instagram.** Ne vérifie les Linktree / beacons / neocities que pour les profils qui ont passé le tri, à la fin de chaque lot. Utilise `WebFetch` (il ne passe pas par le compte Insta et ne ralentit pas le navigateur). Si WebFetch ne lit pas la page, mets « À vérifier » et passe : ne l'ouvre pas dans le navigateur.
 5. **File d'attente par rendement.** Garde les points de départ dans une file. Un profil dont les similaires ont donné 3 gardées ou plus passe en tête ; un profil dont les similaires n'ont rien donné n'est plus exploré.
 
@@ -108,6 +108,7 @@ Ces règles existent parce que le temps part surtout dans des profils ouverts po
   3. le reste. Les anciennes lignes sans colonne Visage : le visage est vérifié à leur ouverture, comme pour un nouveau profil.
 - Un point de départ déjà exploré lors d'un lancement précédent rapporte moins : si ses similaires ne donnent rien de nouveau, passe au suivant sans insister.
 - Pseudos donnés en plus par Maël : passe-les en tête de file.
+- **Points de départ sous 5k :** les anciennes lignes du Sheet sous 5 000 abonnés restent dans le Sheet (ne les supprime pas), mais passe-les en fin de file : leurs similaires sont souvent petits aussi.
 - **Uniquement des créatrices avec visage.** Si un pseudo de départ est faceless, ne l'explore pas (ses « similaires » seront faceless aussi) et compte-le dans le compte rendu, sans interrompre Maël.
 - Les listes d'abonnements (« suivi(e)s ») rapportent peu : les créatrices suivent surtout leurs amis, des strip-teaseuses ou des comptes musique/tatouage. **N'utilise les abonnements qu'en dernier recours.**
 
@@ -117,7 +118,7 @@ Ces règles existent parce que le temps part surtout dans des profils ouverts po
 - Si les « similaires » reviennent vides plusieurs fois de suite, c'est un début de limitation : fais une pause de 2 min, puis reprends à un rythme plus lent.
 
 ### 3. Coins épuisés
-Un coin est épuisé quand **2 lots de suite** donnent moins de 3 gardées (surtout des tunnels, des >30k, des faceless, des modèles « artistiques » sans plateforme). Un lot à plus de la moitié faceless = coin faceless : change tout de suite. Change alors de point de départ : prends le meilleur de la file, ou demande 3 nouveaux pseudos à Maël. Ne t'acharne pas.
+Un coin est épuisé quand **2 lots de suite** donnent moins de 3 gardées (surtout des tunnels, des <5k ou >30k, des faceless, des modèles « artistiques » sans plateforme). Un lot à plus de la moitié faceless = coin faceless : change tout de suite. Change alors de point de départ : prends le meilleur de la file, ou demande 3 nouveaux pseudos à Maël. Ne t'acharne pas.
 
 ### 4. Redirection
 - Sur la page de liens, compte les boutons.
@@ -140,7 +141,7 @@ Un coin est épuisé quand **2 lots de suite** donnent moins de 3 gardées (surt
 ✅ [N]/100 nouvelles créatrices (total [T] dans le Sheet) → [lien]
 📂 parti de : Prospects OFM (à jour [K]) → nouveau : (à jour [K+1])
 ⏱️ [X] min écoulées — rythme [Y]/h (objectif 50/h)
-🚫 écartées : [A] agence/tunnel, [B] >30k, [C] porno, [D] déjà vues, [E] sans visage
+🚫 écartées : [A] agence/tunnel, [B] hors 5k–30k, [C] porno, [D] déjà vues, [E] sans visage
 ⚠️ [seulement si besoin]
 👉 Prochaine action : …
 ```
