@@ -1,6 +1,6 @@
 ---
 name: "sourcing-createurs-insta"
-description: "Trouve sur Instagram des créatrices FR entre 5k et 30k abonnés avec OnlyFans/MYM (ou Reveal, Patreon…), qui montrent leur visage, sans agence et pas porno, par effet boule de neige via les « comptes similaires » d'Instagram, et les liste dans un Google Sheet (plateforme, redirection bonne/mauvaise). Chaque lancement repart du dernier Sheet « Prospects OFM » et ajoute 100 nouvelles créatrices (rythme visé : 2 h). À utiliser dès que Maël parle de trouver des modèles, des créatrices, des prospects OFM, de sourcing Insta ou de remplir sa liste de DM."
+description: "Trouve sur Instagram des créatrices FR entre 5k et 30k abonnés avec OnlyFans en priorité (MYM, Reveal, Patreon… en second), qui montrent leur visage, sans agence et pas porno, par effet boule de neige via les « comptes similaires » d'Instagram, et les liste dans un Google Sheet (plateforme, redirection bonne/mauvaise). Chaque lancement repart du dernier Sheet « Prospects OFM » et ajoute 100 nouvelles créatrices (rythme visé : 2 h). À utiliser dès que Maël parle de trouver des modèles, des créatrices, des prospects OFM, de sourcing Insta ou de remplir sa liste de DM."
 ---
 
 # Sourcing créatrices Instagram
@@ -56,6 +56,20 @@ En retard de plus de 10 à un point de contrôle → change de point de départ 
 5. **Sans agence** (section suivante). Le critère le plus important.
 6. **Visage visible** (section « Vérifier le visage »). Une créatrice sans visage ne sert à rien à Maël, au même titre qu'une créatrice en agence.
 
+## Priorité : OnlyFans seul
+
+Maël veut **en priorité les créatrices qui ont un OnlyFans et rien d'autre**. Classe chaque créatrice gardée :
+
+| Priorité | Cas |
+|---|---|
+| **P1** | OnlyFans **seul** (aucune autre plateforme payante : ni MYM, ni Reveal, ni Fansly, ni Patreon…) |
+| **P2** | OnlyFans + une ou plusieurs autres plateformes |
+| **P3** | Pas d'OnlyFans (MYM, Reveal, Patreon… seulement) |
+
+- Les P2 et P3 restent gardées si elles passent tous les critères : elles comptent dans les 100, mais passent après les P1 partout (Sheet, file de points de départ).
+- La plateforme se lit dans la bio et sur la page de liens. Lien OF masqué (« lien en story », « 🔵 », « OF » sans lien) : classe en P1 avec Statut « À vérifier » si aucune autre plateforme n'apparaît.
+- Les mots « OF », « 🔵 », « onlyfans », « onlyfans.com » en bio comptent comme OnlyFans.
+
 Écarte aussi : comptes de moins de 5k ou de plus de 30k, marques, pages de fans/repost, studios, photographes, hommes, comptes privés, **profils générés par IA** (souvent écrit en bio). Si un profil laisse penser à une personne mineure, écarte-le sans le noter.
 
 ## Vérifier le visage
@@ -103,7 +117,7 @@ Ces règles existent parce que le temps part surtout dans des profils ouverts po
 
 ### 1. Points de départ
 - **Le dernier Sheet `Prospects OFM (à jour N)`.** Ne demande pas de pseudos à Maël s'il existe (voir « Objectif par lancement »). Ordre de passage dans la file :
-  1. les créatrices avec Visage « Oui » et Statut « OK » ;
+  1. les créatrices **P1 (OnlyFans seul)** avec Visage « Oui », puis les autres avec Visage « Oui » et Statut « OK » ;
   2. les plus récentes du Sheet (colonne « Ajoutée le », sinon le bas de la liste) : leurs similaires sont moins exploités ;
   3. le reste. Les anciennes lignes sans colonne Visage : le visage est vérifié à leur ouverture, comme pour un nouveau profil.
 - Un point de départ déjà exploré lors d'un lancement précédent rapporte moins : si ses similaires ne donnent rien de nouveau, passe au suivant sans insister.
@@ -114,7 +128,7 @@ Ces règles existent parce que le temps part surtout dans des profils ouverts po
 
 ### 2. Effet boule de neige : les « comptes similaires »
 - Sur le profil d'une créatrice gardée, les « comptes similaires » proposent ~8-10 profils proches. C'est bien plus ciblé que les abonnements.
-- Chaque créatrice gardée **avec Visage = Oui** devient un nouveau point de départ (placée dans la file selon son rendement). Une créatrice gardée avec Visage « À vérifier » n'en devient pas un.
+- Chaque créatrice gardée **avec Visage = Oui** devient un nouveau point de départ (placée dans la file selon son rendement). Les **P1 passent devant** : leurs similaires sont surtout d'autres créatrices OnlyFans. Un point de départ dont les similaires ne donnent que des MYM passe en fin de file. Une créatrice gardée avec Visage « À vérifier » n'en devient pas un.
 - Si les « similaires » reviennent vides plusieurs fois de suite, c'est un début de limitation : fais une pause de 2 min, puis reprends à un rythme plus lent.
 
 ### 3. Coins épuisés
@@ -132,13 +146,13 @@ Un coin est épuisé quand **2 lots de suite** donnent moins de 3 gardées (surt
 - Google Drive `create_file` en CSV (`contentMimeType: text/csv`), titre `Prospects OFM (à jour N)`.
 - Le connecteur ne sait pas modifier un Sheet existant : chaque mise à jour = un nouveau fichier `Prospects OFM (à jour N+1)` qui reprend **toute** la liste (anciennes + nouvelles), pour que le prochain lancement reparte de ce fichier. Dis à Maël lequel est le bon.
 - **Les nouvelles de ce lancement en haut**, puis les anciennes dans l'ordre du Sheet précédent. Ne modifie pas les anciennes lignes, sauf pour remplir leur colonne Visage si tu l'as vérifiée en passant.
-- Colonnes : `Pseudo | Lien profil | Abonnés | Plateforme | Lien plateforme | Redirection | Visage | Trouvée via | Statut | Ajoutée le | Notes`. Visage = « Oui » ou « À vérifier ». « Ajoutée le » = date du lancement (AAAA-MM-JJ) ; laisse-la vide pour les anciennes lignes qui n'en ont pas. Parmi les nouvelles, mets les Visage « Oui » en premier.
+- Colonnes : `Priorité | Pseudo | Lien profil | Abonnés | Plateforme | Lien plateforme | Redirection | Visage | Trouvée via | Statut | Ajoutée le | Notes`. Visage = « Oui » ou « À vérifier ». « Ajoutée le » = date du lancement (AAAA-MM-JJ) ; laisse-la vide pour les anciennes lignes qui n'en ont pas. Parmi les nouvelles, trie par Priorité (P1, puis P2, puis P3), puis Visage « Oui » en premier. Pour les anciennes lignes, remplis la colonne Priorité seulement si la plateforme est connue.
 - Livre un Sheet toutes les **~25 nouvelles créatrices** (au lieu de 15-20 : moins d'interruptions, Maël a quand même de quoi DM en parallèle).
 
 ## Compte rendu (format TDAH, court)
 
 ```
-✅ [N]/100 nouvelles créatrices (total [T] dans le Sheet) → [lien]
+✅ [N]/100 nouvelles créatrices, dont [P] OnlyFans seul (P1) (total [T] dans le Sheet) → [lien]
 📂 parti de : Prospects OFM (à jour [K]) → nouveau : (à jour [K+1])
 ⏱️ [X] min écoulées — rythme [Y]/h (objectif 50/h)
 🚫 écartées : [A] agence/tunnel, [B] hors 5k–30k, [C] porno, [D] déjà vues, [E] sans visage
