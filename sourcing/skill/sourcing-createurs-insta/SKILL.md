@@ -143,7 +143,15 @@ Un coin est épuisé quand **2 lots de suite** donnent moins de 3 gardées (surt
 - **Ne pas chercher les leaks** : Maël le fait lui-même.
 
 ### 6. Google Sheet
-- Google Drive `create_file` en CSV (`contentMimeType: text/csv`), titre `Prospects OFM (à jour N)`.
+- Le Sheet a **2 onglets** :
+  - **« Toutes »** : toute la liste ;
+  - **« OnlyFans »** : uniquement les créatrices qui ont un OnlyFans, les P1 (OnlyFans seul) en haut, puis les P2.
+- Pour le créer :
+  1. Écris la liste complète dans un CSV local (colonnes ci-dessous).
+  2. Lance `python3 scripts/sheet_onglets.py prospects.csv prospects.xlsx`. Il fabrique le classeur à 2 onglets et écrit son contenu en base64 dans `prospects.xlsx.b64`.
+  3. Google Drive `create_file` avec `title: "Prospects OFM (à jour N)"`, `contentMimeType: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` et `base64Content` = le contenu de `prospects.xlsx.b64`, copié tel quel. Drive le convertit en Google Sheet en gardant les 2 onglets (testé).
+  4. Si tu ne peux pas lancer Python : crée 2 fichiers CSV (`contentMimeType: text/csv`), `Prospects OFM (à jour N)` et `Prospects OFM (à jour N) – OnlyFans`, et dis à Maël que ce sont 2 fichiers au lieu de 2 onglets.
+- Au démarrage, lis l'onglet « Toutes » du dernier Sheet (l'onglet « OnlyFans » n'en est qu'une copie partielle : ne compte pas ses lignes en double).
 - Le connecteur ne sait pas modifier un Sheet existant : chaque mise à jour = un nouveau fichier `Prospects OFM (à jour N+1)` qui reprend **toute** la liste (anciennes + nouvelles), pour que le prochain lancement reparte de ce fichier. Dis à Maël lequel est le bon.
 - **Les nouvelles de ce lancement en haut**, puis les anciennes dans l'ordre du Sheet précédent. Ne modifie pas les anciennes lignes, sauf pour remplir leur colonne Visage si tu l'as vérifiée en passant.
 - Colonnes : `Priorité | Pseudo | Lien profil | Abonnés | Plateforme | Lien plateforme | Redirection | Visage | Trouvée via | Statut | Ajoutée le | Notes`. Visage = « Oui » ou « À vérifier ». « Ajoutée le » = date du lancement (AAAA-MM-JJ) ; laisse-la vide pour les anciennes lignes qui n'en ont pas. Parmi les nouvelles, trie par Priorité (P1, puis P2, puis P3), puis Visage « Oui » en premier. Pour les anciennes lignes, remplis la colonne Priorité seulement si la plateforme est connue.
@@ -152,7 +160,7 @@ Un coin est épuisé quand **2 lots de suite** donnent moins de 3 gardées (surt
 ## Compte rendu (format TDAH, court)
 
 ```
-✅ [N]/100 nouvelles créatrices, dont [P] OnlyFans seul (P1) (total [T] dans le Sheet) → [lien]
+✅ [N]/100 nouvelles créatrices, dont [P] OnlyFans seul (P1) (total [T] dans le Sheet, [O] dans l'onglet OnlyFans) → [lien]
 📂 parti de : Prospects OFM (à jour [K]) → nouveau : (à jour [K+1])
 ⏱️ [X] min écoulées — rythme [Y]/h (objectif 50/h)
 🚫 écartées : [A] agence/tunnel, [B] hors 5k–30k, [C] porno, [D] déjà vues, [E] sans visage
