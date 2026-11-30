@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Takedown Leaks – Google (gratuit)</title>
+<style>
+  :root{--bg:#0f0f12;--card:#1a1a20;--txt:#f2f2f5;--mut:#9a9aa6;--acc:#7c5cff;--ok:#2ecc71}
+  *{box-sizing:border-box}
+  body{margin:0;padding:16px;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,sans-serif;max-width:720px;margin-inline:auto}
+  h1{font-size:22px;margin:8px 0 4px} h2{font-size:17px;margin:0 0 8px}
+  .card{background:var(--card);border-radius:14px;padding:16px;margin:14px 0}
+  label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+  input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #33333d;background:#0f0f12;color:var(--txt);font:inherit}
+  textarea{min-height:110px}
+  button,a.btn{display:inline-block;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:12px 16px;font:600 15px system-ui;text-decoration:none;cursor:pointer;margin:6px 6px 0 0}
+  a.btn.alt{background:#2b2b35}
+  ol{padding-left:20px} li{margin:6px 0}
+  .mut{color:var(--mut);font-size:13px}
+  #out{white-space:pre-wrap;background:#0f0f12;border-radius:8px;padding:12px;font-size:13px;margin-top:10px;display:none}
+</style>
+</head>
+<body>
+<h1>Retirer les leaks de Google – 0 €</h1>
+<p class="mut">Tout est gratuit. Tu n'as besoin de payer personne. Valable uniquement pour des contenus dont toi ou ta modèle détenez les droits.</p>
+
+<div class="card">
+  <h2>Plan en 5 étapes (≈ 10 min par modèle)</h2>
+  <ol>
+    <li>Remplis le formulaire ci-dessous (2 min).</li>
+    <li>Clique « Générer » puis « Copier ».</li>
+    <li>Ouvre le formulaire DMCA Google (bouton ci-dessous), colle le texte.</li>
+    <li>Soumets. Garde le Report ID (ex. 9-7374…).</li>
+    <li>Réponse Google : 1 à 7 jours. Suis le statut sur support.google.com/legal/workflow.</li>
+  </ol>
+  <a class="btn" target="_blank" rel="noopener" href="https://reportcontent.google.com/forms/dmca_search">Formulaire DMCA Google</a>
+  <a class="btn alt" target="_blank" rel="noopener" href="https://support.google.com/legal/workflow">Suivre mes rapports</a>
+</div>
+
+<div class="card">
+  <h2>1. Tes infos</h2>
+  <label>Nom légal du titulaire des droits (la modèle ou toi si cession écrite)</label>
+  <input id="owner" placeholder="Prénom Nom">
+  <label>Ton nom (représentant autorisé)</label>
+  <input id="rep" placeholder="Prénom Nom">
+  <label>Email</label>
+  <input id="mail" type="email" placeholder="toi@mail.com">
+  <label>Où est l'original (OnlyFans / MYM / Instagram)</label>
+  <input id="orig" placeholder="https://onlyfans.com/pseudo">
+  <label>URLs des leaks (1 par ligne, max 1000 par formulaire)</label>
+  <textarea id="urls" placeholder="https://site-de-leaks.com/threads/xxx.1234/"></textarea>
+  <button onclick="gen()">Générer le texte</button>
+  <button onclick="copyIt()">Copier</button>
+  <div id="out"></div>
+</div>
+
+<div class="card">
+  <h2>2. Si Google n'enlève pas tout</h2>
+  <ol>
+    <li><b>Site "Not in index"</b> : rien à faire, Google ne l'affiche déjà plus.</li>
+    <li><b>Contenu intime partagé sans accord</b> : <a style="color:#b9a8ff" target="_blank" rel="noopener" href="https://support.google.com/websearch/troubleshooter/9685456">formulaire Google dédié</a>, retrait souvent plus rapide.</li>
+    <li><b>Pas retiré</b> : envoie le même DMCA à l'hébergeur du site (cherche sur who.is → « abuse email »). Cloudflare : <a style="color:#b9a8ff" target="_blank" rel="noopener" href="https://abuse.cloudflare.com/dmca">abuse.cloudflare.com/dmca</a>.</li>
+    <li><b>Empêcher la re-diffusion</b> : <a style="color:#b9a8ff" target="_blank" rel="noopener" href="https://stopncii.org">StopNCII.org</a> (gratuit, empreinte de la photo/vidéo, rien n'est uploadé).</li>
+    <li>Refait un rapport chaque semaine : les leaks reviennent sous de nouvelles URLs.</li>
+  </ol>
+</div>
+
+<div class="card mut">
+  Règle d'or : fais ces demandes uniquement pour du contenu que tu es autorisé à défendre. La déclaration est faite sous serment : une fausse demande a des conséquences légales.
+</div>
+
+<script>
+function gen(){
+  const v=id=>document.getElementById(id).value.trim();
+  const urls=v('urls').split('\n').map(s=>s.trim()).filter(Boolean);
+  const t=`Titulaire des droits : ${v('owner')}
+Représentant autorisé : ${v('rep')} (${v('mail')})
+
+Œuvre originale protégée : ${v('orig')}
+
+URLs contrevenantes (${urls.length}) :
+${urls.join('\n')}
+
+Description : Les URLs ci-dessus hébergent et/ou référencent sans autorisation des photos et vidéos dont je détiens les droits d'auteur. Je demande leur suppression des résultats de recherche Google.
+
+Je déclare de bonne foi que l'utilisation de ce contenu n'est pas autorisée par le titulaire des droits, son représentant ou la loi.
+Je déclare, sous peine de parjure, que les informations de cette notification sont exactes et que je suis autorisé(e) à agir au nom du titulaire des droits.
+
+Signature : ${v('rep')}`;
+  const o=document.getElementById('out');o.textContent=t;o.style.display='block';
+}
+function copyIt(){
+  const o=document.getElementById('out');
+  if(!o.textContent){gen();}
+  navigator.clipboard.writeText(o.textContent).then(()=>alert('Copié'));
+}
+</script>
+</body>
+</html>
